@@ -1,0 +1,23 @@
+services:
+  mongo:
+    image: mongo:8
+    container_name: solstice-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - solstice-mongo-data:/data/db
+
+  rabbitmq:
+    image: rabbitmq:4-management
+    container_name: solstice-rabbitmq
+    restart: unless-stopped
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - solstice-rabbitmq-data:/var/lib/rabbitmq
+
+volumes:
+  solstice-mongo-data:
+  solstice-rabbitmq-data:
